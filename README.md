@@ -6,6 +6,8 @@ Clean spacing, optionally remove web links, preview the result, and export a new
 
 This release does not translate, correct spelling, transliterate, or analyze sentiment.
 
+![Sinhala Text Prep showing cleanup options and a before-and-after text preview](docs/screenshot.png)
+
 ## Download
 
 [Download Sinhala Text Prep v0.1.0] (https://github.com/pubudini-rathnayake/sinhala-text-prep/releases/download/v0.1.0/sinhala-text-prep.html))
