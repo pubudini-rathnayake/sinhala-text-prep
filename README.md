@@ -8,7 +8,7 @@ This release does not translate, correct spelling, transliterate, or analyze sen
 
 ## Download
 
-[Download Sinhala Text Prep v0.1.0](sha256:786a99dc550b955076ee03d84937b13c15a1a46cae2db042af92556c6b481ad3)
+[Download Sinhala Text Prep v0.1.0] (sha256:786a99dc550b955076ee03d84937b13c15a1a46cae2db042af92556c6b481ad3)
 
 Save the HTML file to your computer and open it in a desktop browser.
 No installation, account, or API key is required.
