@@ -1,0 +1,25 @@
+SINHALA TEXT PREP — VERSION 0.1.0
+
+1. Save sinhala-text-prep.html to your computer.
+2. Double-click it to open the app in your browser.
+   In the source ZIP, the ready-to-open file is in the dist folder.
+3. Paste text, select "Open .txt", or choose "Try a sample".
+4. Choose cleanup settings and select "Prepare text".
+5. Compare both versions, then use "Copy text" or "Download .txt".
+   "Download report" exports the summary as JSON.
+
+No installation, account, API key, or internet connection is needed to use
+the downloaded app. Your original file is not overwritten.
+
+Supported input: UTF-8 plain text, up to 2 MiB (2,097,152 bytes).
+Sinhala joining characters are preserved. Translation, transliteration,
+spelling correction, sentiment analysis, PDF, and Word files are not included.
+
+The app uses browser memory only. Reloading or closing it clears the text.
+A downloaded JSON report includes settings and counts, not text or filenames.
+If Copy is blocked, select the output and use Ctrl+C (or Command+C).
+
+Read README.md for settings, examples, source code, and release instructions.
+Review each result before using it. URL removal is not data anonymization.
+
+Copyright (c) 2026 Pubudini Rathnayake. MIT License.

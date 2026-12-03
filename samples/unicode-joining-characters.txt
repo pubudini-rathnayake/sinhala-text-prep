@@ -1,0 +1,12 @@
+Sinhala joining-character examples
+
+ශ්‍රී
+ප්‍රිය
+ප්‍රශ්නය
+
+Preserve the joining characters in the words above.
+The next line contains U+200B between the English words:
+sample​text
+
+Turn on the optional invisible-space setting to remove that U+200B.
+This example does not test spelling, translation, or language identity.

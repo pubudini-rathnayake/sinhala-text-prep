@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A small offline workspace for preparing Sinhala and mixed-script text. Preview changes and export a cleaned copy.">
+  <title>Sinhala Text Prep — Offline text workspace</title>
+  <style>/* STP_STYLES */</style>
+</head>
+<body>
+  <a class="skip-link" href="#original">Skip to your text</a>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" lang="si" aria-hidden="true">සි</span><div><span class="brand-name">Sinhala Text Prep</span><span class="brand-subtitle">A considered text workspace</span></div></div>
+    <div class="header-right"><span class="offline-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 8 9 8 9s8-4.5 8-9V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Works offline</span><button id="helpButton" class="button button-quiet" type="button">Quick guide</button><span class="version">v0.1.0</span></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <div><p class="eyebrow">SINHALA &amp; MIXED-SCRIPT TEXT</p><h1 id="pageTitle">Prepare your text.</h1><p class="intro-copy">Tidy spacing and web links. See what changes, then keep a clean copy.</p></div>
+      <button id="sampleButton" type="button" class="button button-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M5.6 18.4l2.8-2.8m7.2-7.2 2.8-2.8"/></svg>Try a sample</button>
+    </section>
+    <div class="privacy-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span>Text stays in this browser. Nothing is uploaded or saved between sessions.</span></div>
+    <div class="app-layout">
+      <aside class="options-panel" aria-labelledby="optionsTitle">
+        <div class="panel-heading"><div><h2 id="optionsTitle">Cleanup options</h2><p>Choose what to change.</p></div><button id="resetOptions" class="text-button" type="button">Reset</button></div>
+        <div class="option-list">
+          <label class="option"><span><strong>Normalize Unicode</strong><small>Make equivalent character forms consistent using NFC.</small></span><input id="normalizeUnicode" name="normalizeUnicode" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="option"><span><strong>Tidy extra spaces</strong><small>Trim line edges and reduce repeated spaces and tabs.</small></span><input id="tidySpaces" name="tidySpaces" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="option"><span><strong>Keep line breaks</strong><small>Preserve lines and blank paragraphs in your text.</small></span><input id="preserveLineBreaks" name="preserveLineBreaks" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="option"><span><strong>Remove web links</strong><small>Remove http://, https:// and www. links. Check the preview.</small></span><input id="removeUrls" name="removeUrls" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="option"><span><strong>Remove zero-width spaces</strong><small>Remove U+200B and U+FEFF. Sinhala joining characters stay.</small></span><input id="removeZeroWidthSpaces" name="removeZeroWidthSpaces" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+        </div>
+        <div class="care-note"><span class="care-icon" lang="si" aria-hidden="true">ශ්‍රී</span><div><strong>Made with care for Sinhala</strong><p>Vowel signs and joining characters are preserved. This tool does not translate or correct spelling.</p></div></div>
+      </aside>
+      <section class="workspace" aria-label="Text preparation workspace">
+        <div class="editors">
+          <section class="editor-card input-card" aria-labelledby="inputTitle">
+            <div class="editor-heading"><div><h2 id="inputTitle">Original text</h2><p id="sourceLabel">Paste your text, or open a .txt file</p></div><button id="openFileButton" class="button button-small" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6m-8 3v6m-3-3h6"/></svg>Open .txt</button></div>
+            <input id="fileInput" type="file" accept=".txt,text/plain" hidden>
+            <div id="dropArea" class="text-area-wrap"><label class="sr-only" for="original">Original text</label><textarea id="original" spellcheck="false" autocomplete="off" autocapitalize="off" dir="auto" placeholder="ඔබේ සිංහල පාඨය මෙහි ඇතුළත් කරන්න…&#10;&#10;Paste Sinhala or mixed-script text here.&#10;You can also drop a UTF-8 .txt file."></textarea></div>
+            <div class="editor-footer"><span id="inputStats">0 characters · 0 words</span><button id="clearButton" class="text-button" type="button" disabled>Clear</button></div>
+          </section>
+          <section class="editor-card output-card" aria-labelledby="outputTitle">
+            <div class="editor-heading"><div><h2 id="outputTitle">Prepared text</h2><p>A preview of your cleaned copy</p></div><span id="outputState" class="state-label">Awaiting text</span></div>
+            <div class="text-area-wrap"><label class="sr-only" for="prepared">Prepared text preview</label><textarea id="prepared" spellcheck="false" autocomplete="off" autocapitalize="off" dir="auto" readonly placeholder="Your prepared text will appear here.&#10;&#10;The original stays unchanged."></textarea></div>
+            <div class="editor-footer"><span id="outputStats">Ready when you are</span><span class="read-only-label">PREVIEW</span></div>
+          </section>
+        </div>
+        <div class="workspace-actions"><div class="prepare-group"><button id="prepareButton" type="button" class="button button-primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Prepare text</button><span class="limit-label">UTF-8 .txt · up to 2 MiB</span></div><div class="export-actions"><button id="copyButton" type="button" class="button button-outline" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>Copy text</button><button id="downloadButton" type="button" class="button button-outline" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Download .txt</button></div></div>
+        <div id="message" class="message" role="status" aria-live="polite" aria-atomic="true">Start with your own text or try the sample.</div>
+        <section class="summary-card" aria-labelledby="summaryTitle"><div class="summary-heading"><div><p class="eyebrow">A CLEAR RECORD</p><h2 id="summaryTitle">What changed</h2></div><button id="reportButton" class="text-button report-button" type="button" disabled>Download report</button></div>
+          <div id="summaryEmpty" class="summary-empty">Prepare some text to see a summary of changes and its script mix.</div>
+          <div id="summaryBody" hidden><div class="metric-grid"><div class="metric"><span>Web links removed</span><strong id="linksMetric">0</strong></div><div class="metric"><span>Spacing adjustments</span><strong id="spacingMetric">0</strong></div><div class="metric"><span>Characters before / after</span><strong id="characterMetric" class="character-metric">0 / 0</strong></div></div><div id="changeDetails" class="change-details"></div><div class="script-section"><div class="script-heading"><strong>Script mix</strong><span>Based on letters in the prepared text</span></div><div class="script-bar" role="img" aria-label="No letters yet" id="scriptBar"><span id="sinhalaBar"></span><span id="latinBar"></span><span id="otherBar"></span></div><div class="script-labels"><span><i class="legend-sinhala" aria-hidden="true"></i>Sinhala <strong id="sinhalaPercent">0%</strong></span><span><i class="legend-latin" aria-hidden="true"></i>Latin <strong id="latinPercent">0%</strong></span><span><i class="legend-other" aria-hidden="true"></i>Other <strong id="otherPercent">0%</strong></span></div><p class="script-note">Script counts do not identify a language. Words are counted by whitespace; character counts use Unicode code points.</p></div></div>
+        </section>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Sinhala Text Prep <span class="footer-divider">/</span> Built for careful, local text preparation.</span><button id="privacyButton" class="text-button" type="button">Privacy &amp; limitations</button></footer>
+  </main>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">A small guide to cleaner text</h2><button id="closeHelp" class="button button-small" type="button">Close</button></div><ol class="guide-list"><li><strong>Bring your text.</strong> Paste it, open a UTF-8 .txt file, or try the built-in sample.</li><li><strong>Choose your changes.</strong> Adjust the cleanup options. Keeping line breaks preserves blank paragraphs.</li><li><strong>Prepare and review.</strong> Compare the original with the prepared copy. URL matching is a practical heuristic, so review removed links and punctuation.</li><li><strong>Take your copy.</strong> Copy the result or download a .txt file. The JSON report includes settings and counts, never the text or filename.</li></ol><p>All processing happens in this browser. You can open the downloaded HTML file without an internet connection.</p><p class="dialog-note">A failed clipboard permission does not stop the app: select the prepared text and copy it with your keyboard.</p></dialog>
+  <dialog id="privacyDialog" aria-labelledby="privacyTitle"><div class="dialog-head"><h2 id="privacyTitle">Your text stays with you</h2><button id="closePrivacy" class="button button-small" type="button">Close</button></div><p>This app makes no network requests. It uses no accounts, analytics, cookies, or saved text history. Closing or refreshing it clears the text held by the app. Files you download stay on your device.</p><p>The original file is never overwritten. NFC normalization is canonical; Sinhala joining characters U+200D and U+200C remain intact.</p><p>URL removal supports conventional http(s) and www links with ASCII domains and paths. Internationalized links and links touching other text may need manual review. This is a text-preparation tool, not a translator, spell-checker, sentiment model, or anonymization guarantee.</p><p class="dialog-note">Limit: 2 MiB of UTF-8 input. Saved reports include counts and cleanup settings, but not the original text, prepared text, or filename.</p></dialog>
+  <noscript><div class="noscript">Enable JavaScript in your browser to use this offline tool.</div></noscript>
+  <script>/* STP_CORE */</script>
+  <script>/* STP_APP */</script>
+</body>
+</html>

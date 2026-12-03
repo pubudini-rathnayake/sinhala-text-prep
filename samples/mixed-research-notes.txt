@@ -1,0 +1,10 @@
+  Research notes — පුහුණු සටහන්  
+
+Topic:	Sinhala and English text preparation
+අද   අපි   දත්ත සකස් කරමු.
+
+Read https://example.com/guide for the practice instructions.
+Reference: www.example.com
+
+These are invented examples.   They are not survey responses.
+සිංහල පාඨය සහ English text එකම ගොනුවක ඇත.
