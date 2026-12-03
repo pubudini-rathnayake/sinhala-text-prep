@@ -6,7 +6,7 @@ Clean spacing, optionally remove web links, preview the result, and export a new
 
 This release does not translate, correct spelling, transliterate, or analyze sentiment.
 
-![Sinhala Text Prep showing cleanup options and a before-and-after text preview](docs/screenshot1.png)
+![Sinhala Text Prep showing cleanup options and a before-and-after text preview](docs/Screenshot1.png)
 
 ## Download
 
